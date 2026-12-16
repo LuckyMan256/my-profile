@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>contact</title>
+        <meta charset="UTF-8">
+        <meta name="author" content="LuckyMam">
+        <meta name="descripton" content="portfolio of LuckyMan ,a possionate web developer buliding digital expericences">
+        <meta name="veiwport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="contact.css">
+
+    </head>
+    <body>
+       
+
+  <div class="container">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <!-- Replace 'avatar.png' with your actual profile image file name -->
+      <img src="images/WhatsApp.jpeg" alt="Hyuha Lucky" class="nav-avatar" />
+      <ul class="nav-links">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="about.html">ABOUT</a></li>
+        <li><a href="resume.html">RESUME</a></li>
+        <li><a href="contact.html" class="active">CONTACT</a></li>
+        <li><a href="tools.html">TOOLS</a></li>
+        <li><a href="why-me.html">WHY ME</a></li>
+      </ul>
+    </nav>
+
+    <!-- Header Card -->
+    <section class="contact-header">
+      <span class="badge">AVAILABLE FOR INTERNSHIPS &amp; FREELANCE WORK</span>
+      <h1>Get In Touch</h1>
+      <p>
+        Have an internship opportunity, a website or software project in mind, or just want to connect? Send a message below or reach out directly via email or WhatsApp.
+      </p>
+    </section>
+
+    <!-- Main Contact Content -->
+    <div class="contact-grid">
+      <!-- Left Card: Direct Info -->
+      <section class="contact-card">
+        <h3>Direct Details</h3>
+
+        <div class="info-item">
+          <span class="info-label">Location</span>
+          <div class="info-value">Kampala, Uganda</div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Email</span>
+          <!-- Replace with your real email address -->
+          <a href="mailto:magenzibright@gmail.com" class="info-value">magenzibright@gmail.com</a>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Phone / WhatsApp</span>
+          <!-- Replace with your real phone number -->
+          <a href="tel:+256709924736" class="info-value">+256 709924736</a>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Availability</span>
+          <div class="info-value">Computer Science Internships &bull; Web &amp; UI Projects</div>
+        </div>
+
+        <!-- Replace 256700000000 with your real WhatsApp number (country code + number, no + sign) -->
+        <a href="https://wa.me/256709924736" target="_blank" class="whatsapp-btn">
+          MESSAGE ON WHATSAPP &rarr;
+        </a>
+      </section>
+
+      <!-- Right Card: Interactive Message Form -->
+      <section class="contact-card">
+        <h3>Send a Message</h3>
+
+        <form id="contactForm" onsubmit="sendEmail(event)">
+          <div class="form-group">
+            <label for="senderName">Your Name</label>
+            <input type="text" id="senderName" placeholder="e.g., Nambuya katrina" required />
+          </div>
+
+          <div class="form-group">
+            <label for="senderEmail">Your Email</label>
+            <input type="email" id="senderEmail" placeholder="e.g., sarah@gmail.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Topic</label>
+            <select id="subject">
+              <option value="Internship Opportunity">Computer Science Internship Opportunity</option>
+              <option value="Web Development Project">Website / Web App Project</option>
+              <option value="Software / Database App">Desktop / Database Software</option>
+              <option value="Branding & Graphic Design">Logo / Visual Branding</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Tell me a bit about your role, project, or timeline..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">SEND MESSAGE</button>
+          <div id="formStatus" class="form-status">Opening your email client to send your message...</div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>&copy; 2026 LuckyMan . All rights reserved.</div>
+      <div class="social-links">
+        <a href="https://github.com/" target="_blank">GitHub</a>
+        <a href="https://linkedin.com/" target="_blank">LinkedIn</a>
+        <a href="contact.html">WhatsApp / Email</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function sendEmail(event) {
+      event.preventDefault();
+
+      // Replace with your actual email address
+      const myEmail = "hyuhalucky@example.com";
+      const name = document.getElementById("senderName").value.trim();
+      const email = document.getElementById("senderEmail").value.trim();
+      const subject = document.getElementById("subject").value;
+      const message = document.getElementById("message").value.trim();
+
+      const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+      const mailtoLink = `mailto:${myEmail}?subject=${encodeURIComponent(subject + " — from " + name)}&body=${encodeURIComponent(body)}`;
+
+      document.getElementById("formStatus").style.display = "block";
+      window.location.href = mailtoLink;
+    }
+  </script>
+
+
+    </body>
+</html>
